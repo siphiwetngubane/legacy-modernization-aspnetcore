@@ -1,0 +1,123 @@
+### Arngren platform - end-to-end walkthrough
+### Open in Visual Studio 2026 and click "Send request" above each block.
+### Run the Gateway + all four services first.
+
+@gateway = http://localhost:5000
+@catalog = http://localhost:5002
+
+### 1. Sign in as the seeded administrator
+# @name login
+POST {{gateway}}/identity/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@arngren.no",
+  "password": "Admin!23"
+}
+
+### Capture the token from the response above
+@token = {{login.response.body.accessToken}}
+
+### 2. Browse the catalog (anonymous)
+GET {{gateway}}/catalog/api/products?page=1&pageSize=5
+
+### 3. Search the catalog
+GET {{gateway}}/catalog/api/products?search=drone
+
+### 4. List categories
+# @name categories
+GET {{gateway}}/catalog/api/categories
+
+### 5. Check stock for a seeded SKU (anonymous)
+GET {{gateway}}/inventory/api/stock/ARN-MC-049
+
+### 6. Create a product -> raises ProductCreated -> Inventory opens a stock record
+POST {{gateway}}/catalog/api/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "sku": "ARN-HOV-500",
+  "name": "Hoverboard 6.5\" Bluetooth",
+  "description": "Self-balancing board with LED wheels and app control.",
+  "categoryId": "{{categories.response.body.$[0].id}}",
+  "price": 2490,
+  "initialStock": 15
+}
+
+### 7. Confirm Inventory reacted to the event (needs RabbitMQ running)
+GET {{gateway}}/inventory/api/stock/ARN-HOV-500
+
+### 8. Reprice a product -> raises ProductPriceChanged
+### Replace {productId} with an id from step 2.
+PATCH {{gateway}}/catalog/api/products/{productId}/price
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "price": 5290
+}
+
+### 9. Place an order -> OrderPlaced -> StockReserved -> Confirmed
+### Replace {productId} with an id from step 2.
+# @name placeOrder
+POST {{gateway}}/orders/api/orders
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "shippingAddress": "Storgata 1, 0155 Oslo",
+  "lines": [
+    { "productId": "{productId}", "quantity": 2 }
+  ]
+}
+
+### 10. Read the order back - status should have settled from AwaitingStock to Confirmed
+GET {{gateway}}/orders/api/orders/{{placeOrder.response.body.id}}
+Authorization: Bearer {{token}}
+
+### 11. Stock now shows the reservation
+GET {{gateway}}/inventory/api/stock/ARN-MC-049
+
+### 12. Movement audit trail
+GET {{gateway}}/inventory/api/stock/ARN-MC-049/movements
+Authorization: Bearer {{token}}
+
+### 13. Cancel the order -> OrderCancelled -> reservation released
+POST {{gateway}}/orders/api/orders/{{placeOrder.response.body.id}}/cancel
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "reason": "Testing the compensating path"
+}
+
+### 14. Goods-in adjustment
+POST {{gateway}}/inventory/api/stock/ARN-GEN-2200/adjust
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "delta": 20,
+  "reason": "Goods received",
+  "reference": "PO-2026-0142"
+}
+
+### 15. Items at or below their reorder point
+GET {{gateway}}/inventory/api/stock?onlyBelowThreshold=true
+Authorization: Bearer {{token}}
+
+### 16. Authorisation check - this must return 403 for a customer token
+POST {{gateway}}/identity/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "Customer!23"
+}
+
+### Health probes
+GET {{gateway}}/health
+
+###
+GET {{catalog}}/health

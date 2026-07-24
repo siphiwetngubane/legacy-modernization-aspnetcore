@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "All services",
+    "Projects": [
+      {
+        "Path": "src\\Gateway\\Arngren.Gateway\\Arngren.Gateway.csproj",
+        "Action": "Start",
+        "DebugTarget": "Arngren.Gateway"
+      },
+      {
+        "Path": "src\\Services\\Identity\\Arngren.Identity.Api\\Arngren.Identity.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "Arngren.Identity.Api"
+      },
+      {
+        "Path": "src\\Services\\Catalog\\Arngren.Catalog.Api\\Arngren.Catalog.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "Arngren.Catalog.Api"
+      },
+      {
+        "Path": "src\\Services\\Inventory\\Arngren.Inventory.Api\\Arngren.Inventory.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "Arngren.Inventory.Api"
+      },
+      {
+        "Path": "src\\Services\\Ordering\\Arngren.Ordering.Api\\Arngren.Ordering.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "Arngren.Ordering.Api"
+      }
+    ]
+  }
+]

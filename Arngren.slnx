@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/BuildingBlocks/">
+    <Project Path="src\BuildingBlocks\Arngren.BuildingBlocks.Common\Arngren.BuildingBlocks.Common.csproj" />
+    <Project Path="src\BuildingBlocks\Arngren.BuildingBlocks.Contracts\Arngren.BuildingBlocks.Contracts.csproj" />
+    <Project Path="src\BuildingBlocks\Arngren.BuildingBlocks.Messaging\Arngren.BuildingBlocks.Messaging.csproj" />
+  </Folder>
+  <Folder Name="/Gateway/">
+    <Project Path="src\Gateway\Arngren.Gateway\Arngren.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/Services/">
+    <Project Path="src\Services\Identity\Arngren.Identity.Api\Arngren.Identity.Api.csproj" />
+    <Project Path="src\Services\Catalog\Arngren.Catalog.Api\Arngren.Catalog.Api.csproj" />
+    <Project Path="src\Services\Inventory\Arngren.Inventory.Api\Arngren.Inventory.Api.csproj" />
+    <Project Path="src\Services\Ordering\Arngren.Ordering.Api\Arngren.Ordering.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests\Arngren.UnitTests\Arngren.UnitTests.csproj" />
+  </Folder>
+</Solution>

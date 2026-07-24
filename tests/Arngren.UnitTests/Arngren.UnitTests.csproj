@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Arngren.UnitTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Services\Catalog\Arngren.Catalog.Api\Arngren.Catalog.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Inventory\Arngren.Inventory.Api\Arngren.Inventory.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Ordering\Arngren.Ordering.Api\Arngren.Ordering.Api.csproj" />
+    <ProjectReference Include="..\..\src\Services\Identity\Arngren.Identity.Api\Arngren.Identity.Api.csproj" />
+  </ItemGroup>
+</Project>

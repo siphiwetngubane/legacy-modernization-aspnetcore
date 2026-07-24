@@ -1,0 +1,26 @@
+# Optional: the only external dependency the solution has is a message broker.
+#   docker compose up -d
+# Management UI: http://localhost:15672  (guest / guest)
+#
+# Without this, every service still starts - publishes are logged and skipped,
+# and consumers retry the connection in the background.
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: arngren-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+volumes:
+  rabbitmq-data:

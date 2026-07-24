@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Arngren Platform Gateway</title>
+    <style>
+        :root {
+            --ink: #14181f;
+            --muted: #5b6674;
+            --line: #e2e6ec;
+            --accent: #b1370f;
+            --paper: #fbfaf8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 3rem 1.5rem 5rem;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.55;
+        }
+
+        main { max-width: 62rem; margin: 0 auto; }
+
+        header { border-bottom: 2px solid var(--ink); padding-bottom: 1.25rem; margin-bottom: 2.5rem; }
+
+        h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .35rem; letter-spacing: -0.02em; }
+
+        .sub { color: var(--muted); margin: 0; font-size: .98rem; }
+
+        h2 { font-size: .82rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 2.75rem 0 1rem; font-weight: 600; }
+
+        .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+
+        .card {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 10px;
+            padding: 1.15rem 1.25rem;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: border-color .15s ease, transform .15s ease;
+        }
+
+        .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+        .card .name { font-weight: 650; margin-bottom: .3rem; }
+
+        .card .desc { color: var(--muted); font-size: .88rem; }
+
+        .card .port { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .78rem; color: var(--accent); margin-top: .6rem; }
+
+        table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+
+        th, td { text-align: left; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+
+        th { font-weight: 600; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+
+        code { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: .86em; background: #f1f0ed; padding: .12rem .35rem; border-radius: 4px; }
+
+        footer { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <h1>Arngren Platform Gateway</h1>
+        <p class="sub">Modernised commerce platform &mdash; microservices, MVC, event-driven choreography.</p>
+    </header>
+
+    <h2>Service documentation</h2>
+    <div class="grid">
+        <a class="card" href="http://localhost:5001/swagger">
+            <div class="name">Identity</div>
+            <div class="desc">Registration, sign-in, roles, JWT issuance.</div>
+            <div class="port">:5001</div>
+        </a>
+        <a class="card" href="http://localhost:5002/swagger">
+            <div class="name">Catalog</div>
+            <div class="desc">Products, categories, pricing.</div>
+            <div class="port">:5002</div>
+        </a>
+        <a class="card" href="http://localhost:5003/swagger">
+            <div class="name">Inventory</div>
+            <div class="desc">Stock positions, reservations, movement audit.</div>
+            <div class="port">:5003</div>
+        </a>
+        <a class="card" href="http://localhost:5004/swagger">
+            <div class="name">Ordering</div>
+            <div class="desc">Order lifecycle and saga coordination.</div>
+            <div class="port">:5004</div>
+        </a>
+    </div>
+
+    <h2>Gateway routes</h2>
+    <table>
+        <thead>
+        <tr><th>Path</th><th>Forwards to</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><code>/identity/**</code></td><td>Identity :5001</td><td><code>POST /identity/api/auth/login</code></td></tr>
+        <tr><td><code>/catalog/**</code></td><td>Catalog :5002</td><td><code>GET /catalog/api/products</code></td></tr>
+        <tr><td><code>/inventory/**</code></td><td>Inventory :5003</td><td><code>GET /inventory/api/stock/ARN-MC-049</code></td></tr>
+        <tr><td><code>/orders/**</code></td><td>Ordering :5004</td><td><code>POST /orders/api/orders</code></td></tr>
+        </tbody>
+    </table>
+
+    <h2>Demo accounts</h2>
+    <table>
+        <thead>
+        <tr><th>Email</th><th>Password</th><th>Role</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><code>admin@arngren.no</code></td><td><code>Admin!23</code></td><td>Admin</td></tr>
+        <tr><td><code>warehouse@arngren.no</code></td><td><code>Staff!23</code></td><td>Staff</td></tr>
+        <tr><td><code>customer@example.com</code></td><td><code>Customer!23</code></td><td>Customer</td></tr>
+        </tbody>
+    </table>
+
+    <footer>
+        Health probe: <code>/health</code> on the gateway and on every service.
+    </footer>
+</main>
+</body>
+</html>

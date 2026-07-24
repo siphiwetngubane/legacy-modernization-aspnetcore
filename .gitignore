@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.slnLaunch.user
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+TestResults/
+*.received.*
+.idea/

@@ -1,0 +1,28 @@
+<Project>
+  <PropertyGroup>
+    <!-- ============================================================
+         Single place to change framework / package versions.
+         VS 2026 ships with .NET 10. If you only have .NET 9 or 8
+         installed, change TargetFramework + MicrosoftVersion below
+         (e.g. net9.0 / 9.0.0) and everything still restores.
+         ============================================================ -->
+    <TargetFramework>net10.0</TargetFramework>
+    <MicrosoftVersion>10.0.0</MicrosoftVersion>
+
+    <SwashbuckleVersion>6.6.2</SwashbuckleVersion>
+    <YarpVersion>2.2.0</YarpVersion>
+    <RabbitMqVersion>7.0.0</RabbitMqVersion>
+
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+
+    <!-- Must stay false. Microsoft.Data.SqlClient needs ICU for collation
+         handling and throws "Globalization Invariant Mode is not supported"
+         from SqlConnection.Open if this is enabled. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>
