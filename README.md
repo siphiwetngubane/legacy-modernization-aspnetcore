@@ -1,4 +1,4 @@
-# Arngren Platform — Legacy Modernisation
+# Arngren Platform - Legacy Modernisation
 
 A rebuild of the Arngren legacy commerce system as a set of independently deployable
 .NET microservices behind an API gateway, communicating over a message broker.
@@ -206,7 +206,7 @@ opens its own stock record in response rather than being called directly.
 **Test → Run All Tests**, or:
 
 ```powershell
-dotnet test
+dotnet test Arngren.sln
 ```
 
 Covers domain invariants (pricing rules, reservation arithmetic, order state machine,
